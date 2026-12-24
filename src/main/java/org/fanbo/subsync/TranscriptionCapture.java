@@ -4,8 +4,12 @@ import java.io.IOException;
 import com.google.gson.*;
 
 import java.net.URI;
-import java.net.URL;
+
 import java.net.http.*;
+
+
+//libretranslate --host localhost --port 5000 --load-only en,zh
+
 public class TranscriptionCapture {
     static HttpClient client = HttpClient.newHttpClient();
     private static Model model;
@@ -95,7 +99,7 @@ public class TranscriptionCapture {
     jsonObject.addProperty("format","text");
 
     HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create("http://127.0.0.1:5000/translate"))
+            .uri(URI.create("http://localhost:5000/translate"))
             .header("Content-Type", "application/json")
             .POST(HttpRequest.BodyPublishers.ofString(jsonObject.toString()))
             .build();

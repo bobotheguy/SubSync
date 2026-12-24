@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "SubSync",
+  "version": "1.0",
+  "host_permissions": [
+    "http://localhost/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.netflix.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
