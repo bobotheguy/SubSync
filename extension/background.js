@@ -1,7 +1,15 @@
-chrome.runtime.onMessage.addListener((message) => {
-    postData(message.subtitleText);
-});
 
+chrome.runtime.onMessage.addListener(
+    (message, sender, sendResponse) => {
+        postData(message.subtitleText).then(translatedText => {
+        sendResponse({
+            translatedText: translatedText
+        });
+
+        });
+    return true;
+    }
+);
 async function postData(subtitleText) {
   const url = 'http://localhost:5000/translate';
   const payload = {
@@ -32,9 +40,14 @@ async function postData(subtitleText) {
     console.log(result);
 
     console.log(result.translatedText);
+    return result.translatedText
+
+
+
   } catch (error) {
     console.error('Error:', error);
   }
+
 
 
 }
