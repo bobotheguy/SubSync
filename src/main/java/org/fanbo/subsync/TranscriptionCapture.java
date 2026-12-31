@@ -6,6 +6,7 @@ import com.google.gson.*;
 import java.net.URI;
 
 import java.net.http.*;
+import tools.jackson.databind.json.JsonMapper;
 
 
 //libretranslate --host localhost --port 5000 --load-only en,zh
@@ -99,7 +100,7 @@ public class TranscriptionCapture {
     jsonObject.addProperty("format","text");
 
     HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create("http://localhost:5000/translate"))
+            .uri(URI.create("http://localhost:8080/translate"))
             .header("Content-Type", "application/json")
             .POST(HttpRequest.BodyPublishers.ofString(jsonObject.toString()))
             .build();

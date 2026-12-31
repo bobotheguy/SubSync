@@ -11,7 +11,7 @@ chrome.runtime.onMessage.addListener(
     }
 );
 async function postData(subtitleText) {
-  const url = 'http://localhost:5000/translate';
+  const url = 'http://localhost:8080/translate';
   const payload = {
     q: subtitleText,
     source: "en",

@@ -1,12 +1,19 @@
 package org.fanbo.subsync;
+import org.fanbo.subsync.dto.TranslationRequest;
+import org.fanbo.subsync.dto.TranslationResponse;
+import org.fanbo.subsync.service.TranslationService;
+
 import javax.sound.sampled.LineUnavailableException;
+import java.io.Console;
 import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 
 
 public class ConsoleMain {
+
     public static void main(String[] args) throws LineUnavailableException, IOException, InterruptedException {
+
         Scanner setupObj = new Scanner(System.in);
 
         System.out.println("SubSync started");
