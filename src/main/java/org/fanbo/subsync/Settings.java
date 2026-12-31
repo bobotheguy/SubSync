@@ -3,48 +3,46 @@ package org.fanbo.subsync;
 import java.util.List;
 
 public class Settings {
-    private static String audioCapture;
-    private static String captureLanguage;
-    private static String translationLanguage;
-    private static List<String> audioCaptureMethods = List.of("Microphone", "System");
-    private static List<String> availableLanguages = List.of("Chinese", "English");
+    private String audioCapture;
+    private String captureLanguage;
+    private String translationLanguage;
+    private List<String> audioCaptureMethods = List.of("Microphone", "System");
+    private List<String> availableLanguages = List.of("Chinese", "English");
 
 
 
 
-    public static String getAudioCapture() {
+    public String getAudioCapture() {
         return audioCapture;
     }
 
-    public static String getCaptureLanguage() {
+    public String getCaptureLanguage() {
         return captureLanguage;
     }
 
-    public static String getTranslationLanguage() {
+    public String getTranslationLanguage() {
         return translationLanguage;
     }
 
-    public static void setAudioCapture(String method) {
+    public void setAudioCapture(String method) {
         audioCapture = method;
     }
-    public static void setCaptureLanguage(String language) {
+    public void setCaptureLanguage(String language) {
         captureLanguage = language;
     }
 
-    public static void setTranslationLanguage(String language) {
+    public void setTranslationLanguage(String language) {
         translationLanguage = language;
     }
 
-    public static List<String> getAudioCaptureMethods() {
+    public List<String> getAudioCaptureMethods() {
         return audioCaptureMethods;
     }
 
 
-    public static List<String> getAvailableLanguages() {
+    public List<String> getAvailableLanguages() {
         return availableLanguages;
     }
 
-    public static void setAvailableLanguages(List<String> availableLanguages) {
-        Settings.availableLanguages = availableLanguages;
-    }
+
 }

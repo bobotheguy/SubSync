@@ -1,4 +1,5 @@
 package org.fanbo.subsync;
+import org.fanbo.subsync.audio.AudioCapture;
 import org.vosk.*;
 import java.io.IOException;
 import com.google.gson.*;
@@ -13,50 +14,47 @@ import tools.jackson.databind.json.JsonMapper;
 
 public class TranscriptionCapture {
     static HttpClient client = HttpClient.newHttpClient();
-    private static Model model;
+    private final Model model;
+    private final Recognizer recognizer;
 
-    static {
-        try {
-            if(Settings.getCaptureLanguage().equals("English")){
-                model = new Model("model/vosk-model-small-en-us-0.15");
-            }
-            else if (Settings.getCaptureLanguage().equals("Chinese")){
-                model = new Model("model/vosk-model-small-cn-0.22");
-            }
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+    private final Settings settings;
+    public TranscriptionCapture(Settings settings) throws IOException {
+        this.settings = settings;
+        if(settings.getCaptureLanguage().equals("English")){
+            this.model = new Model("model/vosk-model-small-en-us-0.15");
         }
-    }
+        else if (settings.getCaptureLanguage().equals("Chinese")){
+            this.model = new Model("model/vosk-model-small-cn-0.22");
 
-    private static Recognizer recognizer;
-
-    static {
-        try {
-            recognizer = new Recognizer(model,16000);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
         }
+        else {
+            throw new IllegalArgumentException("Selected language unavailable");
+        }
+
+        this.recognizer = new Recognizer(this.model, 16000);
+
+
+
     }
 
-    public TranscriptionCapture() throws IOException {
-    }
 
-    public static Model getModel(){
+
+
+    public final Model getModel(){
         return model;
     }
 
-    public static Recognizer getRecognizer(){
+    public final Recognizer getRecognizer(){
         return recognizer;
     }
 
-    public static void transcriptionCapture(byte[] data) throws IOException, InterruptedException {
+    public void transcriptionCapture(byte[] data) throws IOException, InterruptedException {
 
         if(recognizer.acceptWaveForm(data, data.length)){
             String unfiltered = recognizer.getResult();
             System.out.println(textFilter(unfiltered, "text"));
             if(!(textFilter(unfiltered, "text").isBlank())){
-                System.out.println(translateText(client, textFilter(unfiltered, "text"), Settings.getCaptureLanguage(), Settings.getTranslationLanguage()));
+                System.out.println(translateText(client, textFilter(unfiltered, "text"), settings.getCaptureLanguage(), settings.getTranslationLanguage()));
             }
 
         }

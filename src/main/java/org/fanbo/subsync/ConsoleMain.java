@@ -1,6 +1,10 @@
 package org.fanbo.subsync;
+import org.fanbo.subsync.audio.AudioCapture;
+import org.fanbo.subsync.audio.MicrophoneCapture;
+import org.fanbo.subsync.audio.SystemCapture;
 import org.fanbo.subsync.dto.TranslationRequest;
 import org.fanbo.subsync.dto.TranslationResponse;
+import org.fanbo.subsync.service.AudioCaptureService;
 import org.fanbo.subsync.service.TranslationService;
 
 import javax.sound.sampled.LineUnavailableException;
@@ -12,37 +16,51 @@ import java.util.Scanner;
 
 public class ConsoleMain {
 
-    public static void main(String[] args) throws LineUnavailableException, IOException, InterruptedException {
-
+    public static void  main(String[] args) throws LineUnavailableException, IOException, InterruptedException {
+        AudioCapture capture;
         Scanner setupObj = new Scanner(System.in);
+        Settings settings = new Settings();
 
         System.out.println("SubSync started");
 
-        Settings.setAudioCapture(askQuestion("What audio do you want to capture?",Settings.getAudioCaptureMethods(),setupObj));
-        System.out.println("You have selected the " + Settings.getAudioCapture() + " capture method!");
+        settings.setAudioCapture(askQuestion("What audio do you want to capture?",settings.getAudioCaptureMethods(),setupObj));
+        System.out.println("You have selected the " + settings.getAudioCapture() + " capture method!");
 
-        Settings.setCaptureLanguage(askQuestion("What language are you capturing?",Settings.getAvailableLanguages(),setupObj));
-        System.out.println("You have selected the " + Settings.getCaptureLanguage() + " language!");
 
-        Settings.setTranslationLanguage(askQuestion("What language do you want to translate to?",Settings.getAvailableLanguages(),setupObj));
-        System.out.println("You have selected the " + Settings.getTranslationLanguage() + " language!");
+        settings.setCaptureLanguage(askQuestion("What language are you capturing?",settings.getAvailableLanguages(),setupObj));
+        System.out.println("You have selected the " + settings.getCaptureLanguage() + " language!");
+
+        settings.setTranslationLanguage(askQuestion("What language do you want to translate to?",settings.getAvailableLanguages(),setupObj));
+        System.out.println("You have selected the " + settings.getTranslationLanguage() + " language!");
+        TranscriptionCapture transcriptionCapture = new TranscriptionCapture(settings);
+
 
         System.out.println("Enter 1 to begin recording, and 2 to stop");
         String choice = setupObj.nextLine();
-        if(choice.equals("1")) {
-            AudioCapture.setRecordingStatus(true);
-            if (Settings.getAudioCapture().equals("Microphone")) {
-                AudioCapture.recordMicrophone();
-            } else if (Settings.getAudioCapture().equals("System")) {
-                AudioCapture.recordSystemAudio();
-            }
+
+        if(settings.getAudioCapture().equals("Microphone")){
+            capture = new MicrophoneCapture(transcriptionCapture);
+
+        }
+
+        else{
+            capture = new SystemCapture(transcriptionCapture);
+
+        }
+
+
+
+        if(choice.equals("1")){
+            capture.startRecording();
         }
 
         choice = setupObj.nextLine();
         if(choice.equals("2")){
-                AudioCapture.setRecordingStatus(false);
-            }
+                capture.stopRecording();
         }
+
+
+    }
 
 
 
